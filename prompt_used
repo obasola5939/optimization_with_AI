@@ -1,0 +1,10 @@
+analyze and fix this broken web component. I need you to:
+
+ Identify and fix all layout bugs and issues in the provided code
+ Make it fully responsive for different screen sizes
+Refactor it into a reusable component with parameters for title, price, and features
+Improve the visual design with better spacing, shadows, and hover effects
+Create both a traditional CSS implementation and a web components version
+Add a demo showing multiple pricing cards with different configurations
+Fix the syntax errors (like unclosed h2 tag, misspelled box-shadow property)
+Ensure buttons work properly and have appropriate hover states.

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Card Component</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pricing-card {
+            width: 100%;
+            max-width: 320px;
+            margin: 20px auto;
+            background-color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .pricing-card.highlighted {
+            border: 2px solid #4a6ee0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card.highlighted::before {
+            content: 'POPULAR';
+            position: absolute;
+            top: 12px;
+            right: -28px;
+            background-color: #4a6ee0;
+            color: white;
+            padding: 4px 30px;
+            font-size: 12px;
+            font-weight: bold;
+            transform: rotate(45deg);
+        }
+
+        .card-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #333;
+        }
+
+        .card-price {
+            font-size: 32px;
+            font-weight: 800;
+            color: #4a6ee0;
+            margin-bottom: 20px;
+        }
+
+        .card-price span {
+            font-size: 16px;
+            color: #666;
+            font-weight: 400;
+        }
+
+        .card-features {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 24px;
+        }
+
+        .card-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            color: #555;
+        }
+
+        .card-features li:last-child {
+            border-bottom: none;
+        }
+
+        .card-features li::before {
+            content: '✓';
+            color: #4CAF50;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .card-button {
+            background: linear-gradient(135deg, #4a6ee0, #6a8cff);
+            color: white;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 8px;
+            width: 100%;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .card-button:hover {
+            background: linear-gradient(135deg, #3a5ed0, #5a7cff);
+            box-shadow: 0 4px 12px rgba(74, 110, 224, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .card-button:active {
+            transform: translateY(0);
+        }
+
+        .card-button.outline {
+            background: white;
+            color: #4a6ee0;
+            border: 2px solid #4a6ee0;
+        }
+
+        .card-button.outline:hover {
+            background: #f0f4ff;
+        }
+
+        /* Responsive Design */
+        @media (min-width: 768px) {
+            body {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 24px;
+            }
+
+            .pricing-card {
+                margin: 0;
+                flex: 1;
+                min-width: 300px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .pricing-card {
+                max-width: 350px;
+            }
+        }
+
+        /* Component Demo Container */
+        .demo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .demo-title {
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <h1 class="demo-title">Pricing Plans</h1>
+        <div class="cards-container">
+            <!-- Pricing Card 1: Basic -->
+            <div class="pricing-card">
+                <h2 class="card-title">Basic Plan</h2>
+                <div class="card-price">$9.99<span>/month</span></div>
+                <ul class="card-features">
+                    <li>1 GB Storage</li>
+                    <li>Basic Support</li>
+                    <li>All Core Features</li>
+                    <li>Email Support</li>
+                </ul>
+                <button class="card-button">Start Free Trial</button>
+            </div>
+
+            <!-- Pricing Card 2: Pro (Highlighted) -->
+            <div class="pricing-card highlighted">
+                <h2 class="card-title">Pro Plan</h2>
+                <div class="card-price">$19.99<span>/month</span></div>
+                <ul class="card-features">
+                    <li>10 GB Storage</li>
+                    <li>Priority Support</li>
+                    <li>All Core Features</li>
+                    <li>Advanced Analytics</li>
+                    <li>Custom Integrations</li>
+                </ul>
+                <button class="card-button">Get Started</button>
+            </div>
+
+            <!-- Pricing Card 3: Enterprise -->
+            <div class="pricing-card">
+                <h2 class="card-title">Enterprise</h2>
+                <div class="card-price">$49.99<span>/month</span></div>
+                <ul class="card-features">
+                    <li>Unlimited Storage</li>
+                    <li>24/7 Premium Support</li>
+                    <li>All Features Included</li>
+                    <li>Custom Solutions</li>
+                    <li>Dedicated Account Manager</li>
+                    <li>SLA Guarantee</li>
+                </ul>
+                <button class="card-button outline">Contact Sales</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Reusable Pricing Card Component
+        class PricingCard extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+            }
+
+            connectedCallback() {
+                const title = this.getAttribute('title') || 'Basic Plan';
+                const price = this.getAttribute('price') || '$9.99';
+                const period = this.getAttribute('period') || '/month';
+                const highlighted = this.hasAttribute('highlighted');
+                const buttonText = this.getAttribute('button-text') || 'Get Started';
+                const buttonType = this.getAttribute('button-type') || 'primary';
+                
+                // Parse features from attribute or use default
+                let features = [];
+                try {
+                    features = JSON.parse(this.getAttribute('features') || '[]');
+                } catch (e) {
+                    features = ['1 GB Storage', 'Basic Support', 'All Core Features'];
+                }
+
+                this.shadowRoot.innerHTML = `
+                    <style>
+                        :host {
+                            display: block;
+                        }
+                        
+                        .pricing-card {
+                            width: 100%;
+                            max-width: 320px;
+                            background-color: #fff;
+                            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                            border-radius: 12px;
+                            padding: 24px;
+                            text-align: left;
+                            transition: transform 0.3s ease, box-shadow 0.3s ease;
+                            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+                        }
+
+                        .pricing-card:hover {
+                            transform: translateY(-5px);
+                            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+                        }
+
+                        .pricing-card.highlighted {
+                            border: 2px solid #4a6ee0;
+                            position: relative;
+                            overflow: hidden;
+                        }
+
+                        .pricing-card.highlighted::before {
+                            content: 'POPULAR';
+                            position: absolute;
+                            top: 12px;
+                            right: -28px;
+                            background-color: #4a6ee0;
+                            color: white;
+                            padding: 4px 30px;
+                            font-size: 12px;
+                            font-weight: bold;
+                            transform: rotate(45deg);
+                        }
+
+                        .card-title {
+                            font-size: 24px;
+                            font-weight: 700;
+                            margin-bottom: 12px;
+                            color: #333;
+                        }
+
+                        .card-price {
+                            font-size: 32px;
+                            font-weight: 800;
+                            color: #4a6ee0;
+                            margin-bottom: 20px;
+                        }
+
+                        .card-price span {
+                            font-size: 16px;
+                            color: #666;
+                            font-weight: 400;
+                        }
+
+                        .card-features {
+                            list-style: none;
+                            padding-left: 0;
+                            margin-bottom: 24px;
+                        }
+
+                        .card-features li {
+                            padding: 10px 0;
+                            border-bottom: 1px solid #eee;
+                            display: flex;
+                            align-items: center;
+                            color: #555;
+                        }
+
+                        .card-features li:last-child {
+                            border-bottom: none;
+                        }
+
+                        .card-features li::before {
+                            content: '✓';
+                            color: #4CAF50;
+                            font-weight: bold;
+                            margin-right: 10px;
+                        }
+
+                        .card-button {
+                            background: linear-gradient(135deg, #4a6ee0, #6a8cff);
+                            color: white;
+                            padding: 14px 24px;
+                            border: none;
+                            border-radius: 8px;
+                            width: 100%;
+                            font-size: 16px;
+                            font-weight: 600;
+                            cursor: pointer;
+                            transition: all 0.3s ease;
+                        }
+
+                        .card-button:hover {
+                            background: linear-gradient(135deg, #3a5ed0, #5a7cff);
+                            box-shadow: 0 4px 12px rgba(74, 110, 224, 0.3);
+                            transform: translateY(-2px);
+                        }
+
+                        .card-button:active {
+                            transform: translateY(0);
+                        }
+
+                        .card-button.outline {
+                            background: white;
+                            color: #4a6ee0;
+                            border: 2px solid #4a6ee0;
+                        }
+
+                        .card-button.outline:hover {
+                            background: #f0f4ff;
+                        }
+                    </style>
+                    
+                    <div class="pricing-card ${highlighted ? 'highlighted' : ''}">
+                        <h2 class="card-title">${title}</h2>
+                        <div class="card-price">${price}<span>${period}</span></div>
+                        <ul class="card-features">
+                            ${features.map(feature => `<li>${feature}</li>`).join('')}
+                        </ul>
+                        <button class="card-button ${buttonType === 'outline' ? 'outline' : ''}">${buttonText}</button>
+                    </div>
+                `;
+
+                // Add click event to button
+                const button = this.shadowRoot.querySelector('.card-button');
+                button.addEventListener('click', () => {
+                    this.dispatchEvent(new CustomEvent('card-button-click', {
+                        detail: { title, price, buttonText },
+                        bubbles: true,
+                        composed: true
+                    }));
+                });
+            }
+
+            // Getters and setters for dynamic updates
+            set planTitle(value) {
+                this.setAttribute('title', value);
+            }
+
+            get planTitle() {
+                return this.getAttribute('title');
+            }
+
+            set planPrice(value) {
+                this.setAttribute('price', value);
+            }
+
+            get planPrice() {
+                return this.getAttribute('price');
+            }
+
+            set planFeatures(value) {
+                this.setAttribute('features', JSON.stringify(value));
+            }
+
+            get planFeatures() {
+                try {
+                    return JSON.parse(this.getAttribute('features') || '[]');
+                } catch (e) {
+                    return [];
+                }
+            }
+        }
+
+        // Define the custom element
+        customElements.define('pricing-card', PricingCard);
+
+        // Example of programmatically creating a card
+        document.addEventListener('DOMContentLoaded', () => {
+            // Create a new card dynamically
+            const dynamicCard = document.createElement('pricing-card');
+            dynamicCard.setAttribute('title', 'Custom Plan');
+            dynamicCard.setAttribute('price', '$29.99');
+            dynamicCard.setAttribute('period', '/month');
+            dynamicCard.setAttribute('button-text', 'Buy Now');
+            dynamicCard.setAttribute('button-type', 'primary');
+            dynamicCard.setAttribute('features', JSON.stringify([
+                '5 GB Storage',
+                'Priority Support',
+                'Advanced Features',
+                'Monthly Reports'
+            ]));
+            
+            // Add event listener for the custom card
+            dynamicCard.addEventListener('card-button-click', (e) => {
+                console.log('Card clicked:', e.detail);
+                alert(`You selected: ${e.detail.title} for ${e.detail.price}`);
+            });
+            
+            // Add to page
+            document.querySelector('.cards-container').appendChild(dynamicCard);
+        });
+
+        // Add event listeners to all buttons in the demo cards
+        document.querySelectorAll('.card-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const card = this.closest('.pricing-card');
+                const title = card.querySelector('.card-title').textContent;
+                const price = card.querySelector('.card-price').textContent;
+                alert(`Thank you for selecting the ${title}!\nPrice: ${price}`);
+            });
+        });
+    </script>
+</body>
+</html>
